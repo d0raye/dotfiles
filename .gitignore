@@ -20,6 +20,9 @@
 /.config/zsh/.zshenv.local
 /.config/zsh/.zcompdump*
 
+# Ignore Nix user config (may contain access tokens)
+/.config/nix/nix.conf
+
 # Track root files
 !/.gitignore
 !/README.md

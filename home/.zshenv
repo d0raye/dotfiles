@@ -12,11 +12,6 @@ export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 
 # ==========================
-# Global Config
-# ==========================
-setopt NO_GLOBAL_RCS
-
-# ==========================
 # PATH Settings
 # ==========================
 # Base PATH
@@ -27,9 +22,13 @@ case "$(uname -s)" in
         # No changes for Linux
         ;;
     Darwin)
-        PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+        if [[ -d /opt/homebrew/bin ]]; then
+            PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+        fi
         ;;
 esac
+
+PATH="/run/current-system/sw/bin:/nix/var/nix/profiles/default/bin:$PATH"
 
 export PATH
 

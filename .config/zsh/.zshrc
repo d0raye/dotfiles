@@ -48,10 +48,16 @@ bindkey -e
 # ==========================
 case "$(uname -s)" in
     Darwin)
-        source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
+        if [[ -r /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme ]]; then
+            source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
+        elif [[ -r "$HOME/powerlevel10k/powerlevel10k.zsh-theme" ]]; then
+            source "$HOME/powerlevel10k/powerlevel10k.zsh-theme"
+        fi
         ;;
     *)
-        source "$HOME/powerlevel10k/powerlevel10k.zsh-theme"
+        if [[ -r "$HOME/powerlevel10k/powerlevel10k.zsh-theme" ]]; then
+            source "$HOME/powerlevel10k/powerlevel10k.zsh-theme"
+        fi
         ;;
 esac
 
