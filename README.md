@@ -11,6 +11,33 @@ cd ~/dotfiles
 exec zsh
 ```
 
+## Nix (macOS)
+
+System packages and Homebrew apps are managed with [nix-darwin](https://github.com/nix-darwin/nix-darwin) in `.config/nix/flake.nix`.
+
+Install [Determinate Nix](https://docs.determinate.systems/) first, then apply the configuration for the first time:
+
+```bash
+sudo nix run github:nix-darwin/nix-darwin#darwin-rebuild -- switch --flake ~/dotfiles/.config/nix#d0rpro
+```
+
+After editing `flake.nix`, apply the changes:
+
+```bash
+sudo darwin-rebuild switch --flake ~/dotfiles/.config/nix#d0rpro
+```
+
+To update package versions, update `flake.lock` and then apply again:
+
+```bash
+nix flake update --flake ~/dotfiles/.config/nix
+```
+
+Notes:
+
+- The host name (`d0rpro`) and user name (`d0raye`) are hardcoded in `flake.nix`. Change them when using another machine.
+- Run `git add` on new files under `.config/nix/` before applying. Nix cannot see untracked files.
+
 ## Uninstall
 
 ```bash
@@ -26,6 +53,7 @@ dotfiles/
 │   ├── wezterm/       # WezTerm terminal
 │   ├── tmux/          # Tmux
 │   ├── karabiner/     # Karabiner-Elements
+│   ├── nix/           # nix-darwin + Homebrew (flake)
 │   └── zsh/           # Zsh config (XDG compliant)
 │       ├── .zshrc
 │       └── .p10k.zsh
