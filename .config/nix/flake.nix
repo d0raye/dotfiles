@@ -59,6 +59,7 @@
 
           homebrew = {
             enable = true;
+
             # ここに書いていない Homebrew パッケージも削除しない
             onActivation.cleanup = "none";
 
