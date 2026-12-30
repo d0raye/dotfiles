@@ -83,6 +83,11 @@
           };
 
           programs.zsh.enable = true;
+
+          system.keyboard = {
+            enableKeyMapping = true;
+            remapCapsLockToControl = true;
+          };
         })
 
         home-manager.darwinModules.home-manager
