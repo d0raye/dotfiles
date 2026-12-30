@@ -63,17 +63,3 @@ esac
 
 # Custom prompt configuration
 [[ -f "$ZDOTDIR/.p10k.zsh" ]] && source "$ZDOTDIR/.p10k.zsh"
-
-# ==========================
-# Node.js & NVM
-# ==========================
-export NVM_DIR="$HOME/.nvm"
-
-# Load nvm if available
-[[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
-[[ -s "$NVM_DIR/bash_completion" ]] && source "$NVM_DIR/bash_completion"
-
-# Prepend current Node.js version to PATH (only if nvm is loaded)
-if command -v nvm >/dev/null 2>&1; then
-    PATH="$HOME/.nvm/versions/node/$(nvm version)/bin:$PATH"
-fi

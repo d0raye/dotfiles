@@ -53,6 +53,7 @@
             claude-code
             git
             neovim
+            nodejs
             ripgrep
             tmux
           ];
