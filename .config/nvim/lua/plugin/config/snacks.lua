@@ -15,3 +15,8 @@ vim.keymap.set('n', '<leader>ff', function() Snacks.picker.files() end)
 -- Other
 vim.keymap.set('n', '<leader>.', function() Snacks.scratch() end)
 vim.keymap.set('n', '<leader>bd', function() Snacks.bufdelete() end)
+-- Terminal
+local function toggle_terminal() Snacks.terminal() end
+vim.keymap.set({ 'n', 't' }, '<C-/>', toggle_terminal, { desc = 'Toggle Terminal' })
+vim.keymap.set({ 'n', 't' }, '<C-_>', toggle_terminal, { desc = 'Toggle Terminal' })
+vim.keymap.set('n', '<leader>tt', toggle_terminal, { desc = 'Toggle Terminal' })
