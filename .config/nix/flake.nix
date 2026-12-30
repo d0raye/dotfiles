@@ -7,10 +7,19 @@
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+    # nixpkgs の tmuxPlugins に無いため、リポジトリを直接取得する
+    tmux-themepack = {
+      url = "github:jimeh/tmux-themepack";
+      flake = false;
+    };
   };
 
-  outputs = inputs@{ self, nixpkgs, nix-darwin, nix-homebrew }: {
+  outputs = inputs@{ self, nixpkgs, nix-darwin, home-manager, nix-homebrew, tmux-themepack }: {
     darwinConfigurations."d0rpro" = nix-darwin.lib.darwinSystem {
       system = "aarch64-darwin";
       modules = [
@@ -65,7 +74,25 @@
           };
 
           programs.zsh.enable = true;
+
+          users.users.d0raye.home = "/Users/d0raye";
         })
+
+        home-manager.darwinModules.home-manager
+        {
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+
+            users.d0raye = {
+              # 互換性維持のための値。home-manager を更新しても、変更履歴を確認せずに上げない
+              home.stateVersion = "27.05";
+
+              # ~/.local/share/tmux-themepack に配置し、.config/tmux/tmux.conf から読み込む
+              xdg.dataFile."tmux-themepack".source = tmux-themepack;
+            };
+          };
+        }
       ];
     };
   };

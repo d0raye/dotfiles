@@ -13,7 +13,7 @@ exec zsh
 
 ## Nix (macOS)
 
-System packages and Homebrew apps are managed with [nix-darwin](https://github.com/nix-darwin/nix-darwin) in `.config/nix/flake.nix`.
+System packages and Homebrew apps are managed with [nix-darwin](https://github.com/nix-darwin/nix-darwin) in `.config/nix/flake.nix`. [home-manager](https://github.com/nix-community/home-manager) runs as a nix-darwin module and manages some files in the home directory.
 
 Install [Determinate Nix](https://docs.determinate.systems/) first, then apply the configuration for the first time:
 
