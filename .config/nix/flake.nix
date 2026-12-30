@@ -3,15 +3,19 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+
     # nixpkgs の tmuxPlugins に無いため、リポジトリを直接取得する
     tmux-themepack = {
       url = "github:jimeh/tmux-themepack";
@@ -19,7 +23,7 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, nix-darwin, home-manager, nix-homebrew, tmux-themepack }: {
+  outputs = { nix-darwin, home-manager, nix-homebrew, tmux-themepack, ... }: {
     darwinConfigurations."d0rpro" = nix-darwin.lib.darwinSystem {
       system = "aarch64-darwin";
       modules = [
@@ -41,6 +45,8 @@
           system.stateVersion = 6;
 
           system.primaryUser = "d0raye";
+          users.users.d0raye.home = "/Users/d0raye";
+
           nixpkgs.config.allowUnfree = true;
 
           environment.systemPackages = with pkgs; [
@@ -61,6 +67,7 @@
               # 読み込みは .config/zsh/.zshrc で行う
               "powerlevel10k"
             ];
+
             casks = [
               "font-udev-gothic-nf"
               "google-chrome"
@@ -74,8 +81,6 @@
           };
 
           programs.zsh.enable = true;
-
-          users.users.d0raye.home = "/Users/d0raye";
         })
 
         home-manager.darwinModules.home-manager
