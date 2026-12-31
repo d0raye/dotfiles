@@ -13,7 +13,7 @@ exec zsh
 
 ## Nix (macOS)
 
-System packages and Homebrew apps are managed with [nix-darwin](https://github.com/nix-darwin/nix-darwin) in `.config/nix/flake.nix`. [home-manager](https://github.com/nix-community/home-manager) runs as a nix-darwin module and manages some files in the home directory.
+System packages and Homebrew apps are managed with [nix-darwin](https://github.com/nix-darwin/nix-darwin) in `.config/nix/flake.nix`. macOS system settings (Dock, Finder, keyboard, trackpad, etc.) are in `.config/nix/macos.nix`. [home-manager](https://github.com/nix-community/home-manager) runs as a nix-darwin module and manages some files in the home directory.
 
 Install [Determinate Nix](https://docs.determinate.systems/) first, then apply the configuration for the first time:
 
@@ -21,7 +21,7 @@ Install [Determinate Nix](https://docs.determinate.systems/) first, then apply t
 sudo nix run github:nix-darwin/nix-darwin#darwin-rebuild -- switch --flake ~/dotfiles/.config/nix#d0rpro
 ```
 
-After editing `flake.nix`, apply the changes:
+After editing `flake.nix` or `macos.nix`, apply the changes:
 
 ```bash
 sudo darwin-rebuild switch --flake ~/dotfiles/.config/nix#d0rpro
@@ -36,6 +36,7 @@ nix flake update --flake ~/dotfiles/.config/nix
 Notes:
 
 - The host name (`d0rpro`) and user name (`d0raye`) are hardcoded in `flake.nix`. Change them when using another machine.
+- Settings listed in `macos.nix` are reset to those values on every apply, even if changed in System Settings.
 - Run `git add` on new files under `.config/nix/` before applying. Nix cannot see untracked files.
 
 ## Uninstall
