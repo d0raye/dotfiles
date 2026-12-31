@@ -13,7 +13,13 @@ exec zsh
 
 ## Nix (macOS)
 
-System packages and Homebrew apps are managed with [nix-darwin](https://github.com/nix-darwin/nix-darwin) in `.config/nix/flake.nix`. macOS system settings (Dock, Finder, keyboard, trackpad, etc.) are in `.config/nix/macos.nix`. [home-manager](https://github.com/nix-community/home-manager) runs as a nix-darwin module and manages some files in the home directory.
+System packages and Homebrew apps are managed with [nix-darwin](https://github.com/nix-darwin/nix-darwin) in `.config/nix/`. [home-manager](https://github.com/nix-community/home-manager) runs as a nix-darwin module and manages some files in the home directory.
+
+- `flake.nix` - Inputs, host name, user name, and the list of modules
+- `system.nix` - Nix, user, system packages, and zsh
+- `homebrew.nix` - Homebrew packages and apps
+- `macos.nix` - macOS system settings (Dock, Finder, keyboard, trackpad, etc.)
+- `home.nix` - home-manager
 
 Install [Determinate Nix](https://docs.determinate.systems/) first, then apply the configuration for the first time:
 
@@ -21,7 +27,7 @@ Install [Determinate Nix](https://docs.determinate.systems/) first, then apply t
 sudo nix run github:nix-darwin/nix-darwin#darwin-rebuild -- switch --flake ~/dotfiles/.config/nix#d0rpro
 ```
 
-After editing `flake.nix` or `macos.nix`, apply the changes:
+After editing these files, apply the changes:
 
 ```bash
 sudo darwin-rebuild switch --flake ~/dotfiles/.config/nix#d0rpro
