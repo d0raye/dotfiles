@@ -4,6 +4,10 @@ require('snacks').setup({
         enabled = true,
         animate = { enabled = false },
     },
+    terminal = {
+        -- Pass <Esc> straight through to the program; use <C-]> to leave terminal mode
+        win = { keys = { term_normal = false } },
+    },
 })
 
 -- Top Pickers & Explorer

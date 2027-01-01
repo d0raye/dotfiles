@@ -19,4 +19,4 @@ vim.api.nvim_set_keymap('n', '<leader>tl', ':tabnext<CR>', { noremap = true, sil
 vim.api.nvim_set_keymap('n', '<leader>w', ':w<CR>', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('n', '<leader>wq', ':wq<CR>', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('n', 'q', '<Nop>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('t', '<Esc>', '<C-\\><C-n>', { noremap = true, silent = true })
+vim.api.nvim_set_keymap('t', '<C-]>', '<C-\\><C-n>', { noremap = true, silent = true })
