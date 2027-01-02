@@ -5,31 +5,22 @@
 import {
   ifApp,
   ifInputSource,
-  ifKeyboardType,
   map,
   rule,
   writeToProfile,
 } from 'karabiner.ts'
 
-const ifAnsiOrIso = ifKeyboardType(['ansi', 'iso'])
-const ifJis = ifKeyboardType(['jis'])
 const ifWezTerm = ifApp('^com\\.github\\.wez\\.wezterm')
 const ifJapanese = ifInputSource([{ language: 'ja' }])
 
 const rules = [
-  // JIS 配列では、[ の位置のキーコードが close_bracket になる
   rule('Ctrl+[ also sends Eisuu (for Vim)').manipulators([
     map('open_bracket', 'control')
       .to('open_bracket', 'control')
-      .to('japanese_eisuu')
-      .condition(ifAnsiOrIso),
-    map('close_bracket', 'control')
-      .to('close_bracket', 'control')
-      .to('japanese_eisuu')
-      .condition(ifJis),
+      .to('japanese_eisuu'),
   ]),
 
-  rule('Ctrl+] also sends Eisuu (for Neovim terminal mode)', ifAnsiOrIso).manipulators([
+  rule('Ctrl+] also sends Eisuu (for Neovim terminal mode)').manipulators([
     map('close_bracket', 'control')
       .to('close_bracket', 'control')
       .to('japanese_eisuu'),
