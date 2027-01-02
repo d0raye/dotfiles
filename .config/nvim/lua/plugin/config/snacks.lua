@@ -5,6 +5,8 @@ require('snacks').setup({
         animate = { enabled = false },
     },
     terminal = {
+        -- Stay in normal mode when moving into a terminal window (toggling it open still starts in terminal mode)
+        auto_insert = false,
         -- Pass <Esc> straight through to the program; use <C-]> to leave terminal mode
         win = { keys = { term_normal = false } },
     },
