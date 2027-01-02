@@ -74,6 +74,7 @@ in
         "/System/Applications/Apps.app"
         "/Applications/Google Chrome.app"
         "/System/Applications/System Settings.app"
+        "/Applications/Slack.app"
         "/Applications/WezTerm.app"
       ];
     };
