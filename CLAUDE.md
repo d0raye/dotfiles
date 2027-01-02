@@ -47,6 +47,8 @@ Zsh is configured with XDG Base Directory support:
 
 ## Karabiner Rules
 
+Complex modification rules are defined in `.config/karabiner/karabiner.ts` (karabiner.ts). Do not edit the rules in `karabiner.json` directly; run `bun run build` in `.config/karabiner/` to regenerate them.
+
 Custom rules for Vim workflow with Japanese IME:
 - Escape and Ctrl+[ send `japanese_eisuu` (switch to English mode)
 - Option/Command keys swapped on external keyboard (vendor_id: 1278)

@@ -45,6 +45,19 @@ Notes:
 - Settings listed in `macos.nix` are reset to those values on every apply, even if changed in System Settings.
 - Run `git add` on new files under `.config/nix/` before applying. Nix cannot see untracked files.
 
+## Karabiner-Elements
+
+Key remapping rules are written in TypeScript with [karabiner.ts](https://github.com/evan-liu/karabiner.ts) in `.config/karabiner/karabiner.ts`. After editing it, regenerate `karabiner.json`:
+
+```bash
+cd ~/dotfiles/.config/karabiner
+bun install
+bun run dry-run  # Print the generated rules without writing
+bun run build    # Write to karabiner.json
+```
+
+`build` replaces all complex modification rules in `Default profile`, so rules added in the Karabiner-Elements app are lost. Other settings, such as device settings, are kept.
+
 ## Uninstall
 
 ```bash

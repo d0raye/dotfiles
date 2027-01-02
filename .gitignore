@@ -14,6 +14,9 @@
 /.config/iterm2/**
 /.config/karabiner/**
 !/.config/karabiner/karabiner.json
+!/.config/karabiner/karabiner.ts
+!/.config/karabiner/package.json
+!/.config/karabiner/bun.lock
 
 # Ignore local overrides and cache in zsh
 /.config/zsh/.zshrc.local

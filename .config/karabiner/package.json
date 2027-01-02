@@ -1,0 +1,12 @@
+{
+  "name": "karabiner-config",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun run karabiner.ts",
+    "dry-run": "bun run karabiner.ts --dry-run"
+  },
+  "dependencies": {
+    "karabiner.ts": "1.38.0"
+  }
+}

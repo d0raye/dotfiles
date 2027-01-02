@@ -14,6 +14,7 @@
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
+    bun
     claude-code
     git
     neovim
