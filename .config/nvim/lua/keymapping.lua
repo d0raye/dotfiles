@@ -1,22 +1,31 @@
 vim.g.mapleader = ' '
-vim.api.nvim_set_keymap('c', '<C-a>', '<Home>', { noremap = true, silent = false })
-vim.api.nvim_set_keymap('c', '<C-b>', '<Left>', { noremap = true, silent = false })
-vim.api.nvim_set_keymap('c', '<C-e>', '<End>', { noremap = true, silent = false })
-vim.api.nvim_set_keymap('c', '<C-f>', '<Right>', { noremap = true, silent = false })
-vim.api.nvim_set_keymap('n', '<C-h>', '<C-w>h', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<C-j>', '<C-w>j', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<C-k>', '<C-w>k', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<C-l>', '<C-w>l', { noremap = true, silent = true })
--- vim.api.nvim_set_keymap('n', '<leader>fb', ':Telescope buffers<CR>', { noremap = true, silent = true })
--- vim.api.nvim_set_keymap('n', '<leader>ff', ':Telescope find_files<CR>', { noremap = true, silent = true })
--- vim.api.nvim_set_keymap('n', '<leader>fg', ':Telescope live_grep<CR>', { noremap = true, silent = true })
--- vim.api.nvim_set_keymap('n', '<leader>fh', ':Telescope help_tags<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<leader>q', ':q<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<leader>tH', ':tabfirst<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<leader>tL', ':tablast<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<leader>th', ':tabprevious<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<leader>tl', ':tabnext<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<leader>w', ':w<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<leader>wq', ':wq<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', 'q', '<Nop>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('t', '<C-]>', '<C-\\><C-n>', { noremap = true, silent = true })
+
+local map = vim.keymap.set
+
+-- Command line (Emacs-style cursor movement)
+map('c', '<C-a>', '<Home>', { desc = 'Move to Start of Line' })
+map('c', '<C-b>', '<Left>', { desc = 'Move Left' })
+map('c', '<C-e>', '<End>', { desc = 'Move to End of Line' })
+map('c', '<C-f>', '<Right>', { desc = 'Move Right' })
+
+-- Windows
+map('n', '<C-h>', '<C-w>h', { desc = 'Go to Left Window' })
+map('n', '<C-j>', '<C-w>j', { desc = 'Go to Lower Window' })
+map('n', '<C-k>', '<C-w>k', { desc = 'Go to Upper Window' })
+map('n', '<C-l>', '<C-w>l', { desc = 'Go to Right Window' })
+
+-- Tab pages
+map('n', '<leader>tH', '<Cmd>tabfirst<CR>', { desc = 'First Tab' })
+map('n', '<leader>tL', '<Cmd>tablast<CR>', { desc = 'Last Tab' })
+map('n', '<leader>th', '<Cmd>tabprevious<CR>', { desc = 'Previous Tab' })
+map('n', '<leader>tl', '<Cmd>tabnext<CR>', { desc = 'Next Tab' })
+
+-- Save & quit
+map('n', '<leader>q', '<Cmd>q<CR>', { desc = 'Quit' })
+map('n', '<leader>w', '<Cmd>w<CR>', { desc = 'Save' })
+-- Not <leader>wq: sharing a prefix with <leader>w would delay saving by 'timeoutlen'
+map('n', '<leader>x', '<Cmd>wq<CR>', { desc = 'Save and Quit' })
+
+-- Other
+map('n', 'q', '<Nop>', { desc = 'Disabled (Macro Recording)' })
+map('t', '<C-]>', '<C-\\><C-n>', { desc = 'Leave Terminal Mode' })

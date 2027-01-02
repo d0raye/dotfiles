@@ -1,13 +1,13 @@
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
     local lazyrepo = "https://github.com/folke/lazy.nvim.git"
-    local out = vim.fn.system({ 
+    local out = vim.fn.system({
         "git",
         "clone",
         "--filter=blob:none",
         "--branch=stable",
         lazyrepo,
-        lazypath 
+        lazypath
     })
     if vim.v.shell_error ~= 0 then
         vim.api.nvim_echo({
@@ -22,19 +22,13 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require('lazy').setup({
-    { 
-        'akinsho/bufferline.nvim',
-        version = "*",
-        dependencies = { 'nvim-tree/nvim-web-devicons' },
-        config = function() 
-            require('plugin.config.bufferline')
-        end 
-    },
-    { 
+    {
         'EdenEast/nightfox.nvim',
-        config = function() 
+        priority = 1000,
+        lazy = false,
+        config = function()
             require('plugin.config.nightfox')
-        end 
+        end,
     },
     {
         'folke/snacks.nvim',
@@ -42,36 +36,26 @@ require('lazy').setup({
         lazy = false,
         config = function()
             require('plugin.config.snacks')
-        end
+        end,
     },
-    -- {
-    --     'lukas-reineke/indent-blankline.nvim',
-    --     config = function()
-    --         require('plugin.config.indent-blankline')
-    --     end
-    -- },
-    { 
+    {
+        'akinsho/bufferline.nvim',
+        version = '*',
+        dependencies = { 'nvim-tree/nvim-web-devicons' },
+        opts = {},
+    },
+    {
         'nvim-lualine/lualine.nvim',
         dependencies = { 'nvim-tree/nvim-web-devicons' },
-        config = function() 
-            require('plugin.config.lualine')
-        end 
+        opts = {},
     },
-    -- {
-    --     'nvim-telescope/telescope.nvim',
-    --     tag = '0.1.6',
-    --     depencies = { 'nvim-lua/plenary.nvim' },
-    --     config = function()
-    --         require('plugin.config.telescope')
-    --     end
-    -- },
     {
         'zbirenbaum/copilot.lua',
         cmd = 'Copilot',
         event = 'InsertEnter',
-        config = function()
-            require('plugin.config.copilot')
-        end
+        opts = {
+            suggestion = { auto_trigger = true },
+        },
     },
     {
         'CopilotC-Nvim/CopilotChat.nvim',
@@ -80,8 +64,25 @@ require('lazy').setup({
             { 'zbirenbaum/copilot.lua' },
         },
         build = 'make tiktoken',
-        opts = {
-            -- See Configuration section for options
+        cmd = {
+            'CopilotChat',
+            'CopilotChatClose',
+            'CopilotChatCommit',
+            'CopilotChatDocs',
+            'CopilotChatExplain',
+            'CopilotChatFix',
+            'CopilotChatLoad',
+            'CopilotChatModels',
+            'CopilotChatOpen',
+            'CopilotChatOptimize',
+            'CopilotChatPrompts',
+            'CopilotChatReset',
+            'CopilotChatReview',
+            'CopilotChatSave',
+            'CopilotChatStop',
+            'CopilotChatTests',
+            'CopilotChatToggle',
         },
+        opts = {},
     },
 })

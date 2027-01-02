@@ -27,7 +27,7 @@ Entry point is `init.lua`, which loads:
 - `lua/keymapping.lua` - Key bindings (Space as leader key)
 - `lua/plugin/init.lua` - Plugin definitions with Lazy.nvim
 
-Plugin configurations are isolated in `lua/plugin/config/`. Current active plugins:
+Simple plugins are configured inline via `opts` in `lua/plugin/init.lua`; longer configurations live in `lua/plugin/config/`. Current active plugins:
 - **snacks.nvim** - File explorer, picker, buffer management
 - **bufferline.nvim** - Buffer tabs
 - **lualine.nvim** - Status line
