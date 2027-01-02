@@ -1,4 +1,4 @@
-// Karabiner-Elements の complex modifications の定義
+// Karabiner-Elements のキー変更の定義
 //
 // `bun run build` で karabiner.json の "Default profile" に書き込む
 // (ルールは丸ごと置き換わる。デバイス設定などは karabiner.json 側の値が残る)
@@ -53,4 +53,8 @@ const rules = [
 ]
 
 const dryRun = process.argv.includes('--dry-run')
-writeToProfile(dryRun ? '--dry-run' : 'Default profile', rules)
+writeToProfile(dryRun ? '--dry-run' : 'Default profile', rules, {}, {
+  // Simple modifications は上のルールより先に適用される
+  // macOS (hidutil) 側で変換すると Karabiner のルールが Control と認識できないため、ここで変換する
+  simple_modifications: [map('caps_lock').to('left_control')],
+})

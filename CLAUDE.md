@@ -51,4 +51,5 @@ Complex modification rules are defined in `.config/karabiner/karabiner.ts` (kara
 
 Custom rules for Vim workflow with Japanese IME:
 - Escape and Ctrl+[ send `japanese_eisuu` (switch to English mode)
+- Caps Lock sends Left Control on all devices (must be done in Karabiner, not `hidutil`/nix-darwin, so that the Ctrl rules match)
 - Option/Command keys swapped on external keyboard (vendor_id: 1278)

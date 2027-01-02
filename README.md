@@ -56,7 +56,7 @@ bun run dry-run  # Print the generated rules without writing
 bun run build    # Write to karabiner.json
 ```
 
-`build` replaces all complex modification rules in `Default profile`, so rules added in the Karabiner-Elements app are lost. Other settings, such as device settings, are kept.
+`build` replaces all complex modification rules and the "For all devices" simple modifications in `Default profile`, so changes made in the Karabiner-Elements app are lost. Other settings, such as per-device settings, are kept.
 
 ## Uninstall
 

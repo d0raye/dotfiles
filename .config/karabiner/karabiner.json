@@ -268,7 +268,19 @@
       "virtual_hid_keyboard": {
         "country_code": 0,
         "keyboard_type_v2": "ansi"
-      }
+      },
+      "simple_modifications": [
+        {
+          "to": [
+            {
+              "key_code": "left_control"
+            }
+          ],
+          "from": {
+            "key_code": "caps_lock"
+          }
+        }
+      ]
     }
   ]
 }
