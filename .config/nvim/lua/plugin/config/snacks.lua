@@ -4,6 +4,17 @@ require('snacks').setup({
         enabled = true,
         animate = { enabled = false },
     },
+    picker = {
+        sources = {
+            -- Show dotfiles, but keep gitignored files hidden (toggle with H / I in the explorer)
+            explorer = {
+                hidden = true,
+                exclude = { '.git', '.DS_Store' },
+            },
+            files = { hidden = true },
+            grep = { hidden = true },
+        },
+    },
     terminal = {
         -- Stay in normal mode when moving into a terminal window (toggling it open still starts in terminal mode)
         auto_insert = false,
