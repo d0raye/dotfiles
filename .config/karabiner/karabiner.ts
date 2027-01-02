@@ -39,6 +39,12 @@ const rules = [
     map('escape').to('escape').to('japanese_eisuu'),
   ]),
 
+  rule('Ctrl+O also sends Eisuu (for Claude Code transcript)', ifWezTerm).manipulators([
+    map('o', 'control')
+      .to('o', 'control')
+      .to('japanese_eisuu'),
+  ]),
+
   rule('Ctrl+K converts to Katakana (WezTerm)', ifWezTerm, ifJapanese).manipulators([
     map('k', 'control').to('f7'),
   ]),
