@@ -4,7 +4,7 @@
       "complex_modifications": {
         "rules": [
           {
-            "description": "Ctrl+[を押したときに、英数キーも送信する（vim用） (rev 2)",
+            "description": "Ctrl+[ also sends Eisuu (for Vim)",
             "manipulators": [
               {
                 "type": "basic",
@@ -70,7 +70,7 @@
             ]
           },
           {
-            "description": "Ctrl+]を押したときに、英数キーも送信する（Neovimターミナルモード用）",
+            "description": "Ctrl+] also sends Eisuu (for Neovim terminal mode)",
             "manipulators": [
               {
                 "type": "basic",
@@ -106,7 +106,7 @@
             ]
           },
           {
-            "description": "escキーを押したときに、英数キーも送信する（vim用）",
+            "description": "Esc also sends Eisuu (for Vim)",
             "manipulators": [
               {
                 "type": "basic",
@@ -125,7 +125,7 @@
             ]
           },
           {
-            "description": "Ctrl-k to Katakana on Wezterm",
+            "description": "Ctrl+K converts to Katakana (WezTerm)",
             "manipulators": [
               {
                 "type": "basic",
@@ -162,7 +162,7 @@
             ]
           },
           {
-            "description": "Ctrl-l to two-byte character on Wezterm",
+            "description": "Ctrl+L converts to full-width alphanumerics (WezTerm)",
             "manipulators": [
               {
                 "type": "basic",
@@ -199,7 +199,7 @@
             ]
           },
           {
-            "description": "option-l to sleep display like Windows-l",
+            "description": "Option+L sleeps the display (like Win+L on Windows)",
             "manipulators": [
               {
                 "type": "basic",

@@ -18,7 +18,7 @@ const ifJapanese = ifInputSource([{ language: 'ja' }])
 
 const rules = [
   // JIS 配列では、[ の位置のキーコードが close_bracket になる
-  rule('Ctrl+[を押したときに、英数キーも送信する（vim用） (rev 2)').manipulators([
+  rule('Ctrl+[ also sends Eisuu (for Vim)').manipulators([
     map('open_bracket', 'control')
       .to('open_bracket', 'control')
       .to('japanese_eisuu')
@@ -29,25 +29,25 @@ const rules = [
       .condition(ifJis),
   ]),
 
-  rule('Ctrl+]を押したときに、英数キーも送信する（Neovimターミナルモード用）', ifAnsiOrIso).manipulators([
+  rule('Ctrl+] also sends Eisuu (for Neovim terminal mode)', ifAnsiOrIso).manipulators([
     map('close_bracket', 'control')
       .to('close_bracket', 'control')
       .to('japanese_eisuu'),
   ]),
 
-  rule('escキーを押したときに、英数キーも送信する（vim用）').manipulators([
+  rule('Esc also sends Eisuu (for Vim)').manipulators([
     map('escape').to('escape').to('japanese_eisuu'),
   ]),
 
-  rule('Ctrl-k to Katakana on Wezterm', ifWezTerm, ifJapanese).manipulators([
+  rule('Ctrl+K converts to Katakana (WezTerm)', ifWezTerm, ifJapanese).manipulators([
     map('k', 'control').to('f7'),
   ]),
 
-  rule('Ctrl-l to two-byte character on Wezterm', ifWezTerm, ifJapanese).manipulators([
+  rule('Ctrl+L converts to full-width alphanumerics (WezTerm)', ifWezTerm, ifJapanese).manipulators([
     map('l', 'control').to('f9'),
   ]),
 
-  rule('option-l to sleep display like Windows-l').manipulators([
+  rule('Option+L sleeps the display (like Win+L on Windows)').manipulators([
     map('l', 'option').toConsumerKey('eject', ['control', 'shift']),
   ]),
 ]
